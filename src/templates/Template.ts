@@ -1,9 +1,7 @@
 import { ImageSourcePropType, Platform } from 'react-native';
 import { CarPlay } from '../CarPlay';
 import { BarButton } from '../interfaces/BarButton';
-
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const resolveAssetSource = require('react-native/Libraries/Image/resolveAssetSource').default;
+import { Image } from 'react-native';
 
 export interface BaseEvent {
   /**
@@ -148,13 +146,11 @@ export class Template<P> {
     function traverse(obj: any) {
       for (const i in obj) {
         if (String(i).match(/[Ii]mages$/)) {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-call
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          obj[i] = obj[i].map((asset: any) => resolveAssetSource(asset));
+          obj[i] = obj[i].map((asset: any) => Image.resolveAssetSource(asset));
         }
         else if (String(i).match(/[Ii]mage$/)) {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-call
-          obj[i] = resolveAssetSource(obj[i]);
+          obj[i] = Image.resolveAssetSource(obj[i]);
         }
         else if (obj[i] !== null && typeof obj[i] === 'object') {
           traverse(obj[i]);
