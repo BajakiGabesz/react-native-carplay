@@ -151,11 +151,15 @@ abstract class RCTTemplate(
     type: String = "row"
   ): ItemList {
     return ItemList.Builder().apply {
-      for (i in 0 until items!!.size()) {
+      if (items == null) {
+        return@apply
+      }
+      for (i in 0 until items.size()) {
+        val item = items.getMap(i) ?: continue
         if (type == "row") {
-          addItem(parseRowItem(items.getMap(i), i))
+          addItem(parseRowItem(item, i))
         } else if (type == "grid") {
-          addItem(parseGridItem(items.getMap(i), i))
+          addItem(parseGridItem(item, i))
         }
       }
     }.build()
@@ -186,13 +190,12 @@ abstract class RCTTemplate(
 
       if (titleVariants != null) {
         if (titleVariants.size() > 0) {
-          setTitle(parseCarText(
-            titleVariants.getString(0),
-            metadata
-          ))
+          titleVariants.getString(0)?.let {
+            setTitle(parseCarText(it, metadata))
+          }
         }
         if (titleVariants.size() > 1) {
-          setText(titleVariants.getString(1))
+          titleVariants.getString(1)?.let { setText(it) }
         }
       }
       item.getMap("image")?.let { setImage(parseCarIcon(it)) }
@@ -259,7 +262,9 @@ abstract class RCTTemplate(
     )
     props.getArray("texts")?.let {
       for (i in 0 until it.size()) {
-        builder.addText(it.getString(i))
+        it.getString(i)?.let { text ->
+          builder.addText(text)
+        }
       }
     }
     props.getMap("image")?.let {
@@ -306,7 +311,9 @@ abstract class RCTTemplate(
       }
       item.getArray("items")?.let {
         for (i in 0 until it.size()) {
-          addRow(parseRowItem(it.getMap(i), i))
+          it.getMap(i)?.let { rowItem ->
+            addRow(parseRowItem(rowItem, i))
+          }
         }
       }
     }.build()

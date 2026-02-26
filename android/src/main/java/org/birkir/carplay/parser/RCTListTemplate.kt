@@ -35,11 +35,12 @@ class RCTListTemplate(
       // Sections
       props.getArray("sections")?.let {
         for (i in 0 until it.size()) {
-          val section = it.getMap(i)
+          val section = it.getMap(i) ?: continue
           val header = section.getString("header")
+          val items = section.getArray("items") ?: continue
           addSectionedList(
             SectionedItemList.create(
-              parseItemList(section.getArray("items")),
+              parseItemList(items),
               header ?: "Missing title"
             )
           )
