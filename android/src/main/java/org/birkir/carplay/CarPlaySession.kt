@@ -20,7 +20,6 @@ import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.ReactContext
 import com.facebook.react.bridge.WritableNativeMap
 import com.facebook.react.modules.appregistry.AppRegistry
-import com.facebook.react.modules.core.TimingModule
 import org.birkir.carplay.screens.CarScreen
 
 
@@ -91,12 +90,6 @@ class CarPlaySession(private val reactInstanceManager: ReactInstanceManager) : S
 
       val carModule = reactContext.getNativeModule(CarPlayModule::class.java)
       carModule?.setCarContext(carContext, screen)
-
-      val timingModule = reactContext.getNativeModule(
-        TimingModule::class.java
-      )
-
-      timingModule?.onHostResume()
     } catch (e: Exception) {
       e.printStackTrace()
     }
